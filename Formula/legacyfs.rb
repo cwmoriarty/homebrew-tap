@@ -1,8 +1,8 @@
 class Legacyfs < Formula
   desc "Read-only archival filesystem library and FUSE driver for 37 formats"
   homepage "https://github.com/cwmoriarty/legacyfs"
-  url "https://github.com/cwmoriarty/legacyfs/releases/download/v0.4.0/legacyfs-0.4.0.tar.gz"
-  sha256 "2f7e981ed4713d47ef7e32a76c372f3c50787e20d65cdf9df7d189571782110b"
+  url "https://github.com/cwmoriarty/legacyfs/releases/download/v0.5.0/legacyfs-0.5.0.tar.gz"
+  sha256 "008521024827d40eaa5c36c977e28991fc69f367c44bfa31aec5f28e46c514cf"
   license "MIT"
   head "https://github.com/cwmoriarty/legacyfs.git", branch: "main"
 
@@ -12,9 +12,10 @@ class Legacyfs < Formula
   end
 
   test do
-    assert_match "0.4.0", shell_output("#{bin}/legacyfs --version")
+    assert_match "0.5.0", shell_output("#{bin}/legacyfs --version")
     assert_match "reiserfs", shell_output("#{bin}/legacyfs formats")
     assert_match "f2fs", shell_output("#{bin}/legacyfs formats")
     assert_match "zfs", shell_output("#{bin}/legacyfs formats")
+    assert_match "bcachefs", shell_output("#{bin}/legacyfs formats")
   end
 end
