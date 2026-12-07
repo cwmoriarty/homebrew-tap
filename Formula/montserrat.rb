@@ -10,6 +10,7 @@ class Montserrat < Formula
   depends_on macos: :ventura
 
   def install
+    ENV["MONTSERRAT_SWIFT_DISABLE_SANDBOX"] = "1"
     system "./scripts/build.sh"
     bin.install "dist/bin/montserrat"
     bin.install "dist/bin/montserratd" if File.exist?("dist/bin/montserratd")
