@@ -1,8 +1,8 @@
 class TestdiskNg < Formula
   desc "Partition recovery and disk repair tool (Modern TUI edition)"
   homepage "https://cwmoriarty.github.io/TestDisk-NG/"
-  url "https://github.com/cwmoriarty/TestDisk-NG/archive/refs/tags/v7.7.0-ng.tar.gz"
-  sha256 "aa67c404a243a0c74fc4b577c7332d09bacb0634535c474dc6001b55afeeac8f"
+  url "https://github.com/cwmoriarty/TestDisk-NG/archive/refs/tags/v7.7.1-ng.tar.gz"
+  sha256 "daae64eec856bce4632f7dca7fc9b644b48d0a105e08a15e7892dbb94c64c3a0"
   license "GPL-2.0-or-later"
   head "https://github.com/cwmoriarty/TestDisk-NG.git", branch: "main"
 
