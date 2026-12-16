@@ -1,8 +1,8 @@
 class Sessionsync < Formula
   desc "Local browser session and tab recovery CLI, Native Messaging host, and extension"
   homepage "https://sessionsync.app"
-  url "https://github.com/cwmoriarty/sessionsync/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "5ffc9dbc3236eeb5d4746c33e9afbc645a97cc044d86d4a9434412b166e02c87"
+  url "https://github.com/cwmoriarty/sessionsync/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "d31cad7a594af5d6dd8222a950ecca48e614b0e050bbf97b68d98b14290e9717"
   license "MIT"
   head "https://github.com/cwmoriarty/sessionsync.git", branch: "main"
 
