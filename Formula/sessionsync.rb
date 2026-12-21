@@ -1,8 +1,8 @@
 class Sessionsync < Formula
   desc "Local browser session and tab recovery CLI, Native Messaging host, and extension"
   homepage "https://sessionsync.app"
-  url "https://github.com/cwmoriarty/sessionsync/archive/refs/tags/v0.3.1.tar.gz"
-  sha256 "749912ad26261280dc3d950ddc0570dda23ded6271e66de6d8d78ed5d4352909"
+  url "https://github.com/cwmoriarty/sessionsync/archive/refs/tags/v0.3.2.tar.gz"
+  sha256 "601409ebd8411648f213eeed48d89a46da4ae43bba53e10562280392b2d68f4d"
   license "MIT"
   head "https://github.com/cwmoriarty/sessionsync.git", branch: "main"
 
@@ -13,12 +13,12 @@ class Sessionsync < Formula
 
     (bin/"sessionsync").write <<~EOS
       #!/bin/bash
-      exec "#{Formula["node"].opt_bin}/node" "#{libexec}/bin/sessionsync.js" "$@"
+      exec "#{formula_opt_bin("node")}/node" "#{libexec}/bin/sessionsync.js" "$@"
     EOS
 
     (bin/"sessionsync-host").write <<~EOS
       #!/bin/bash
-      exec "#{Formula["node"].opt_bin}/node" "#{libexec}/native-host/host.js" "$@"
+      exec "#{formula_opt_bin("node")}/node" "#{libexec}/native-host/host.js" "$@"
     EOS
   end
 
@@ -34,6 +34,6 @@ class Sessionsync < Formula
 
   test do
     assert_match version.to_s, shell_output("#{bin}/sessionsync --version")
-    assert_predicate Pathname.new(shell_output("#{bin}/sessionsync extension-path").strip)/"manifest.json", :exist?
+    assert_path_exists Pathname.new(shell_output("#{bin}/sessionsync extension-path").strip)/"manifest.json"
   end
 end
