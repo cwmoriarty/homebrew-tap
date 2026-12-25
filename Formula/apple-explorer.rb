@@ -1,8 +1,8 @@
 class AppleExplorer < Formula
   desc "Portable HFS, HFS+, APFS, FileVault 2, sparsebundle, and Time Machine reader"
   homepage "https://github.com/cwmoriarty/apple-explorer"
-  url "https://github.com/cwmoriarty/apple-explorer/archive/refs/tags/v0.4.1.tar.gz"
-  sha256 "153b756f85b605289282810745cbf5ddcbe9b5233883c153a52ef0e0e8af6f86"
+  url "https://github.com/cwmoriarty/apple-explorer/archive/refs/tags/v0.4.3.tar.gz"
+  sha256 "89e595fac439204e485c592efb914607a40bb06330953e6f84dfd6c6dc1476b0"
   license "MIT"
   head "https://github.com/cwmoriarty/apple-explorer.git", branch: "main"
 
@@ -12,6 +12,6 @@ class AppleExplorer < Formula
   end
 
   test do
-    assert_match "0.4.1", shell_output("#{bin}/apple-explorer --version")
+    assert_match "0.4.3", shell_output("#{bin}/apple-explorer --version")
   end
 end
