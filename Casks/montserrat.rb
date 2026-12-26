@@ -1,6 +1,6 @@
 cask "montserrat" do
-  version "1.7.1"
-  sha256 "14ee65b8e1f321da39eec0de4ba3baa295b696fbe612763f6379104729319184"
+  version "1.7.2"
+  sha256 "aad3aa7ea7a2c85613236a174cd9682c7c4c4e7cf39e7aef4c731eeb402332ed"
 
   url "https://github.com/cwmoriarty/montserrat/releases/download/v#{version}/Montserrat-#{version}.dmg"
   name "Montserrat"
