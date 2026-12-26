@@ -1,6 +1,6 @@
 cask "apple-photos-dedupe" do
-  version "1.2.0"
-  sha256 "64a2f6a171f5286fe0738db1ee8eb510a83f97ae25f2c6746b364b9e988bb5c8"
+  version "1.3.0"
+  sha256 "ff939a18c2aa44ec43896b05c44e03ef78d614a49891cf3d7bdf4abf2657356a"
 
   url "https://github.com/cwmoriarty/apple-photos-dedupe/releases/download/v#{version}/apple-photos-dedupe-#{version}.dmg"
   name "apple-photos-dedupe"
