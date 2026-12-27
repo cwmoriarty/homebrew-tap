@@ -1,8 +1,8 @@
 class TestdiskNg < Formula
   desc "Partition recovery, filesystem browsing, and file carving tool"
   homepage "https://cwmoriarty.github.io/TestDisk-NG/"
-  url "https://github.com/cwmoriarty/TestDisk-NG/archive/refs/tags/v7.11.0-ng.tar.gz"
-  sha256 "7d9653d81fbf35a9cc636fed84a734e80a2077862124127f2e8c3e637e3a0f80"
+  url "https://github.com/cwmoriarty/TestDisk-NG/archive/refs/tags/v7.11.1-ng.tar.gz"
+  sha256 "b83cf4db16975a0fe23732c76e984f61fe4463ffe61d19b589b124b7016a6eb0"
   license "GPL-2.0-or-later"
   head "https://github.com/cwmoriarty/TestDisk-NG.git", branch: "main"
 
@@ -16,6 +16,7 @@ class TestdiskNg < Formula
   uses_from_macos "zlib"
 
   on_linux do
+    depends_on "e2fsprogs"
     depends_on "util-linux"
   end
 
