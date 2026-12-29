@@ -1,8 +1,8 @@
 class TestdiskNg < Formula
   desc "Partition recovery, filesystem browsing, and file carving tool"
   homepage "https://cwmoriarty.github.io/TestDisk-NG/"
-  url "https://github.com/cwmoriarty/TestDisk-NG/archive/refs/tags/v7.11.1-ng.tar.gz"
-  sha256 "b83cf4db16975a0fe23732c76e984f61fe4463ffe61d19b589b124b7016a6eb0"
+  url "https://github.com/cwmoriarty/TestDisk-NG/archive/refs/tags/v7.12.0-ng.tar.gz"
+  sha256 "f1c9e3d7130abd08afd2748788cc176020dc08e55e58ce3027698975481ad459"
   license "GPL-2.0-or-later"
   head "https://github.com/cwmoriarty/TestDisk-NG.git", branch: "main"
 
@@ -15,24 +15,37 @@ class TestdiskNg < Formula
   uses_from_macos "ncurses"
   uses_from_macos "zlib"
 
+  on_macos do
+    depends_on "jpeg-turbo" => :build
+  end
+
   on_linux do
     depends_on "e2fsprogs"
+    depends_on "jpeg-turbo"
     depends_on "util-linux"
   end
 
   def install
     system "./autogen.sh"
-    system "./configure", *std_configure_args,
-                          "--disable-silent-rules",
-                          "--disable-qt",
-                          "--without-ewf",
-                          "--without-ntfs3g"
+    args = std_configure_args + [
+      "--disable-silent-rules",
+      "--disable-qt",
+      "--without-ewf",
+      "--without-ntfs3g",
+    ]
+    if OS.mac?
+      args << "--with-jpeg-lib=#{Formula["jpeg-turbo"].opt_lib}"
+      args << "--with-jpeg-includes=#{Formula["jpeg-turbo"].opt_include}"
+    end
+    system "./configure", *args
     system "make", "install"
   end
 
   test do
     assert_match "TestDisk-NG", shell_output("#{bin}/testdisk-ng --version")
-    assert_match "PhotoRec-NG", shell_output("#{bin}/photorec-ng --version")
+    ph_ver = shell_output("#{bin}/photorec-ng --version")
+    assert_match "PhotoRec-NG", ph_ver
+    refute_match "libjpeg: none", ph_ver
     assert_match "fidentify", shell_output("#{bin}/fidentify --version")
     assert_match '"command": "doctor"', shell_output("#{bin}/testdisk-ng --doctor --json")
   end
