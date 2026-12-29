@@ -1,8 +1,8 @@
 class TestdiskNg < Formula
   desc "Partition recovery, filesystem browsing, and file carving tool"
   homepage "https://cwmoriarty.github.io/TestDisk-NG/"
-  url "https://github.com/cwmoriarty/TestDisk-NG/archive/refs/tags/v7.12.0-ng.tar.gz"
-  sha256 "f1c9e3d7130abd08afd2748788cc176020dc08e55e58ce3027698975481ad459"
+  url "https://github.com/cwmoriarty/TestDisk-NG/archive/refs/tags/v7.13.0-ng.tar.gz"
+  sha256 "4ad649563c56253378f9693983599c989d74de756854bfb5aeed75403f113dbb"
   license "GPL-2.0-or-later"
   head "https://github.com/cwmoriarty/TestDisk-NG.git", branch: "main"
 
