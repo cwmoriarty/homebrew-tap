@@ -1,6 +1,6 @@
 cask "finderstat" do
   version "4.0.0"
-  sha256 "5c2490f7eab3d81327190358f1452ba8273a023813f5b3f832f91d1caacd00e2"
+  sha256 "dc653c72afe5fbab180839f824ed4723e6c72d590d2705fa02e1d835a722ad0a"
 
   url "https://github.com/cwmoriarty/finderstat/releases/download/v#{version}/FinderStat-#{version}-arm64.dmg",
       verified: "github.com/cwmoriarty/finderstat/"
