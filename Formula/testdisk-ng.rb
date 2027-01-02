@@ -1,8 +1,8 @@
 class TestdiskNg < Formula
   desc "Partition recovery, filesystem browsing, and file carving tool"
   homepage "https://cwmoriarty.github.io/TestDisk-NG/"
-  url "https://github.com/cwmoriarty/TestDisk-NG/archive/refs/tags/v7.13.0-ng.tar.gz"
-  sha256 "4ad649563c56253378f9693983599c989d74de756854bfb5aeed75403f113dbb"
+  url "https://github.com/cwmoriarty/TestDisk-NG/archive/refs/tags/v7.14.0-ng.tar.gz"
+  sha256 "a57016cd1bd1f53da6be74365b3a7e6cc4efdb3f7b6ba951518297fe4409a499"
   license "GPL-2.0-or-later"
   head "https://github.com/cwmoriarty/TestDisk-NG.git", branch: "main"
 
@@ -43,10 +43,15 @@ class TestdiskNg < Formula
 
   test do
     assert_match "TestDisk-NG", shell_output("#{bin}/testdisk-ng --version")
+    assert_match "TestDisk-NG", shell_output("#{bin}/testdisk --version")
     ph_ver = shell_output("#{bin}/photorec-ng --version")
     assert_match "PhotoRec-NG", ph_ver
+    assert_match "PhotoRec-NG", shell_output("#{bin}/photorec --version")
     refute_match "libjpeg: none", ph_ver
     assert_match "fidentify", shell_output("#{bin}/fidentify --version")
     assert_match '"command": "doctor"', shell_output("#{bin}/testdisk-ng --doctor --json")
+    assert_match '"presets":', shell_output("#{bin}/photorec-ng --list-formats --json")
+    (testpath/"sample.pdf").write("%PDF-1.7\n1 0 obj\n<<>>\nendobj\n%%EOF\n")
+    assert_match '"format": "pdf"', shell_output("#{bin}/fidentify --json #{testpath}/sample.pdf")
   end
 end
